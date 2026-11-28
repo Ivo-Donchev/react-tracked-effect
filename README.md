@@ -74,6 +74,14 @@ useTrackedEffect(fn, deps, 'hydrateStore', { enabled: true });
   "react-hooks/exhaustive-deps": ["warn", { "additionalHooks": "useTrackedEffect" }]
   ```
 
+## Example
+
+### Performance report
+![demo-performance](images/image.png)
+
+### Console
+![Demo console](images/image-1.png)
+
 ## License
 
 MIT
