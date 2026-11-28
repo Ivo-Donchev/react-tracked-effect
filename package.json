@@ -54,5 +54,14 @@
     "tsup": "8.5.1",
     "typescript": "~5.9",
     "vitest": "4.1.12"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ivo-Donchev/react-tracked-effect.git"
+  },
+  "homepage": "https://github.com/Ivo-Donchev/react-tracked-effect#readme",
+  "bugs": {
+    "url": "https://github.com/Ivo-Donchev/react-tracked-effect/issues"
+  },
+  "engines": { "node": ">=18" }
 }
