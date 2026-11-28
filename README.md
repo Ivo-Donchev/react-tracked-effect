@@ -1,5 +1,7 @@
 # react-tracked-effect
 
+[![npm version](https://img.shields.io/npm/v/react-tracked-effect.svg)](https://www.npmjs.com/package/react-tracked-effect)
+
 Track React & Next.js `useEffect` execution and measure lifecycle duration using Performance API marks.
 
 When a screen fires a burst of effects that set state, fetch, or subscribe, it's hard to tell which ones ran, in what order, and how long each one lived. `useTrackedEffect` is a drop-in `useEffect` that logs and times each run. It does nothing in production.
