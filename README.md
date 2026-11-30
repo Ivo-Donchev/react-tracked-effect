@@ -84,17 +84,44 @@ performance
 
 ## Options
 
+An optional fourth argument controls what gets tracked:
+
 ```ts
-useTrackedEffect(effect, deps, name, options?)
+useTrackedEffect(effect, deps, name, { enabled, log });
 ```
 
-| Option    | Default                   | Description                                                      |
-| --------- | ------------------------- | ---------------------------------------------------------------- |
-| `enabled` | `true` outside production | Turn tracking on or off (e.g. on in a preview build).            |
-| `log`     | `true`                    | Print the console messages. The timings are recorded either way. |
+| Option    | Type      | Default                        | What it does                                                      |
+| --------- | --------- | ------------------------------ | ----------------------------------------------------------------- |
+| `enabled` | `boolean` | `true` in dev, `false` in prod | Turns all tracking (console messages and timings) on or off.      |
+| `log`     | `boolean` | `true`                         | Turns the console messages on or off. Timings are still recorded. |
+
+Your effect always runs normally. These options only change what gets tracked.
+
+### Hide the console messages for a noisy effect
+
+For an effect that runs often (polling, timers, subscriptions), turn off the console messages but keep the timings:
 
 ```tsx
-useTrackedEffect(fn, deps, 'pollPrices', { log: false });
+useTrackedEffect(() => {
+  const id = setInterval(refreshPrices, 1000);
+  return () => clearInterval(id);
+}, [], 'pollPrices', { log: false });
+```
+
+### Track an effect in a production build
+
+Tracking is off in production by default. Set `enabled: true` to measure an effect in a production or preview build:
+
+```tsx
+useTrackedEffect(() => {
+  hydrateStore();
+}, [], 'hydrateStore', { enabled: true });
+```
+
+### Turn off tracking for one effect
+
+```tsx
+useTrackedEffect(fn, deps, 'trackingSetup', { enabled: false });
 ```
 
 ## License
