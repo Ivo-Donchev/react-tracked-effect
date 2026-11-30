@@ -1,6 +1,6 @@
 {
   "name": "react-tracked-effect",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Track React & Next.js useEffect execution and measure lifecycle duration using Performance API marks.",
   "keywords": [
     "react",
