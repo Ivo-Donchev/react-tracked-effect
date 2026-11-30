@@ -1,6 +1,6 @@
 {
   "name": "react-tracked-effect",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Track React & Next.js useEffect execution and measure lifecycle duration using Performance API marks.",
   "keywords": [
     "react",
@@ -63,5 +63,7 @@
   "bugs": {
     "url": "https://github.com/Ivo-Donchev/react-tracked-effect/issues"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }
